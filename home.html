@@ -1,0 +1,110 @@
+<!-- home.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home Page</title>
+
+    <style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    body{
+        font-family:Arial, sans-serif;
+        background-image:url("wallpapers/market.webp");
+        background-size:cover;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+    }
+
+    .container{
+        width:450px;
+        background:rgb(174, 167, 236);
+        padding:40px;
+        border-radius:12px;
+        box-shadow:0 0 15px rgba(0,0,0,0.2);
+        text-align:center;
+    }
+
+    h1{
+        margin-bottom:30px;
+        color:#333;
+    }
+
+    .option-btn{
+        display:block;
+        width:100%;
+        padding:15px;
+        margin:15px 0;
+        text-decoration:none;
+        color:white;
+        font-size:18px;
+        border-radius:8px;
+        transition:0.3s;
+    }
+
+    .sell{
+        background:#28a745;
+    }
+
+    .buy{
+        background:#007bff;
+    }
+
+    .market{
+        background:#ff6600;
+    }
+    .site{
+        background: red;
+    }
+
+    .option-btn:hover{
+        opacity:0.8;
+        transform:scale(1.03);
+    }
+
+</style>
+</head>
+<body>
+
+
+
+
+<div class="container">
+
+    <h1>MARKET DIVISIONS</h1>
+
+    <!-- SELL / ADVERTISE -->
+    <a href="selling.html" class="option-btn sell">
+        SELL / ADVERTISE A PRODUCT
+    </a>
+
+    <!-- BUY PRODUCT -->
+    <a href="display.html" class="option-btn buy">
+        BUY A PRODUCT
+    </a>
+
+    <!-- TECHNICAL MARKET -->
+    <a href="Market.html" class="option-btn market">
+        TECHNICAL MARKET PAGE
+        <br>
+        <small>
+            Repairs, Installations & Goods on Sale
+        </small>
+
+    <a href="18+site.html" class="option-btn site">
+        ...DARK WORLD...
+    </a>
+
+</div>
+
+
+
+</body>
+</html>

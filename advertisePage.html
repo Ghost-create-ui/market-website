@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Publisher Page</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial;
+    
+    background-image:url("wallpapers/money.webp");
+
+    background-size:cover;
+
+
+}
+
+/* ======================== */
+/* FORM CONTAINER */
+/* ======================== */
+
+.container{
+    width:90%;
+    max-width:700px;
+    margin:30px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    color:#222;
+}
+
+/* ======================== */
+/* INPUTS */
+/* ======================== */
+
+input, textarea{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:20px;
+    border-radius:5px;
+    border:1px solid gray;
+    font-size:16px;
+}
+
+label{
+    font-weight:bold;
+}
+
+/* ======================== */
+/* BUTTONS */
+/* ======================== */
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:5px;
+    font-size:18px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.payBtn{
+    background:green;
+    color:white;
+}
+
+.publishBtn{
+    background:orange;
+    color:white;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+/* ======================== */
+/* MESSAGE */
+/* ======================== */
+
+#message{
+    text-align:center;
+    font-size:18px;
+    margin-top:20px;
+    font-weight:bold;
+}
+
+/* ======================== */
+/* IMAGE PREVIEW */
+/* ======================== */
+
+.preview{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:10px;
+}
+
+.preview img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:5px;
+    border:2px solid gray;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Publish Product</h1>
+
+    <!-- PRODUCT NAME -->
+
+    <label>Product Name</label>
+    <input type="text" id="productName"
+    placeholder="Enter product name">
+
+    <!-- PRODUCT PRICE -->
+
+    <label>Product Price ($)</label>
+    <input type="number" id="price"
+    placeholder="Enter price">
+
+    <!-- PHONE NUMBER -->
+
+   <!-- PHONE NUMBER -->
+
+<label>Phone Number</label>
+
+<input type="number"
+id="phone"
+placeholder="Enter phone number"
+min="0"
+step="1"
+oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+
+    <!-- ADDRESS -->
+
+    <label>Address</label>
+    <textarea id="address"
+    placeholder="Enter address"></textarea>
+
+    <!-- IMAGE UPLOAD -->
+
+    <label>Upload At Most 4 Pictures</label>
+
+    <input type="file"
+    id="images"
+    accept="image/*"
+    multiple>
+
+    <div class="preview" id="preview"></div>
+
+    <!-- PAYNOW BUTTON -->
+
+    <a href='https://www.paynow.co.zw/Payment/Link/?q=c2VhcmNoPWV4b2R1c21vc2VzMzUzJTQwZ21haWwuY29tJmFtb3VudD0zLjAwJnJlZmVyZW5jZT0mbD0x' target='_blank'><img src='https://www.paynow.co.zw/Content/Buttons/Medium_buttons/button_pay-now_medium.png' style='border:0' /></a>
+<br><br>
+    <!-- REFERENCE NUMBER -->
+
+    <label>Enter PayNow Reference Number</label>
+
+    <input type="text"
+    id="reference"
+    placeholder="Enter successful payment reference of $3.00">
+
+    <!-- PUBLISH BUTTON -->
+
+    <button class="publishBtn"
+    onclick="publishPost()">
+
+    Publish Post
+
+    </button>
+
+    <!-- MESSAGE -->
+
+    <div id="message"></div>
+
+</div>
+
+<script>
+
+/* ========================= */
+/* USED REFERENCES */
+/* ========================= */
+
+let usedReferences = [];
+
+/* ========================= */
+/* VALID REFERENCES */
+/* Example successful refs */
+/* ========================= */
+
+let validReferences = [
+    "PAY123",
+    "PAY456",
+    "PAY789",
+    "PAY999"
+];
+
+/* ========================= */
+/* IMAGE PREVIEW */
+/* ========================= */
+
+document.getElementById("images")
+.addEventListener("change", function(){
+
+    let preview =
+    document.getElementById("preview");
+
+    preview.innerHTML = "";
+
+    let files = this.files;
+
+    if(files.length > 4){
+
+        alert("You can upload at most 4 pictures");
+
+        this.value = "";
+
+        return;
+    }
+
+    for(let i=0; i<files.length; i++){
+
+        let reader = new FileReader();
+
+        reader.onload = function(e){
+
+            let img =
+            document.createElement("img");
+
+            img.src = e.target.result;
+
+            preview.appendChild(img);
+        }
+
+        reader.readAsDataURL(files[i]);
+    }
+});
+
+/* ========================= */
+/* PAYNOW BUTTON */
+/* ========================= */
+
+function payNow(){ alert( "Proceed to PayNow payment of $3.\n" + "After successful payment enter the reference number." ); }
+
+/* ========================= */
+/* PUBLISH FUNCTION */
+/* ========================= */
+
+function publishPost(){
+
+    let productName =
+    document.getElementById("productName").value;
+
+    let price =
+    document.getElementById("price").value;
+
+    let phone =
+    document.getElementById("phone").value;
+
+    let address =
+    document.getElementById("address").value;
+
+    let reference =
+    document.getElementById("reference").value;
+
+    let images =
+    document.getElementById("images").files;
+
+    let message =
+    document.getElementById("message");
+
+    /* CHECK EMPTY FIELDS */
+
+    if(productName == "" ||
+       price == "" ||
+       phone == "" ||
+       address == "" ||
+       reference == ""){
+
+       message.style.color = "red";
+
+       message.innerHTML =
+       "Please complete all fields";
+
+       return;
+    }
+
+    /* CHECK PAYMENT REFERENCE */
+
+    if(!validReferences.includes(reference) ||
+       usedReferences.includes(reference)){
+
+       message.style.color = "red";
+
+       message.innerHTML =
+       "Reference not found or expired";
+
+       return;
+    }
+
+    /* SAVE USED REFERENCE */
+
+    usedReferences.push(reference);
+
+    /* ========================= */
+    /* SAVE PRODUCT TO LOCALSTORAGE */
+    /* ========================= */
+
+    let imageArray = [];
+
+    for(let i=0; i<images.length; i++){
+
+        let reader = new FileReader();
+
+        reader.onload = function(e){
+
+            imageArray.push(e.target.result);
+
+            if(imageArray.length == images.length){
+
+                saveData(imageArray);
+            }
+        }
+
+        reader.readAsDataURL(images[i]);
+    }
+
+    /* IF NO IMAGES */
+
+    if(images.length == 0){
+
+        saveData([]);
+    }
+
+    /* SAVE FUNCTION */
+
+    function saveData(imageArray){
+
+        let product = {
+
+            name: productName,
+            price: price,
+            phone: phone,
+            address: address,
+            images: imageArray
+
+        };
+
+        let products =
+        JSON.parse(localStorage.getItem("products"))
+        || [];
+
+        products.push(product);
+
+        localStorage.setItem(
+            "products",
+            JSON.stringify(products)
+        );
+
+        message.style.color = "green";
+
+        message.innerHTML =
+        "Post Published Successfully";
+
+        /* OPEN MARKET PAGE */
+
+        setTimeout(function(){
+
+            window.location.href =
+            "Market.html";
+
+        },1500);
+    }
+
+    /* CHECK PHONE NUMBER */
+
+if(!/^[0-9]+$/.test(phone)){
+
+    message.style.color = "red";
+
+    message.innerHTML =
+    "Phone number must contain integers only";
+
+    return;
+}
+}
+
+</script>
+
+</body>
+</html>

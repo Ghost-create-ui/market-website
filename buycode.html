@@ -1,0 +1,392 @@
+<!-- ===================================================== -->
+<!-- FILE : buycode.html -->
+<!-- BUY UNIQUE CODE PAGE -->
+<!-- ===================================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>BUY CODE</title>
+
+<style>
+
+body{
+
+    font-family:Arial;
+
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:100vh;
+
+     background-image:url("wallpapers/money.webp");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-attachment:fixed;
+}
+
+.box{
+
+
+
+    background-color: gray;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    width:400px;
+
+    text-align:center;
+
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+button{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:15px;
+
+    border:none;
+
+    background:black;
+
+    color:white;
+
+    border-radius:10px;
+
+    cursor:pointer;
+}
+
+.code{
+
+    margin-top:20px;
+
+    font-size:20px;
+
+    color:green;
+
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>BUY UNIQUE CODE</h2>
+
+<p>
+Pay $2 through Ecocash
+</p>
+
+<a
+href='https://www.paynow.co.zw/Payment/Link/?q=c2VhcmNoPWV4b2R1c21vc2VzMzUzJTQwZ21haWwuY29tJmFtb3VudD0yLjAwJnJlZmVyZW5jZT0mbD0x'
+target='_blank'
+>
+
+<img
+src='https://www.paynow.co.zw/Content/Buttons/Medium_buttons/button_buy-now_medium.png'
+style='border:0'
+/>
+
+</a>
+
+<input
+type="text"
+id="referenceInput"
+placeholder="Enter Paynow Reference Number"
+style="
+width:100%;
+padding:12px;
+margin-top:15px;
+border-radius:10px;
+border:none;
+"
+>
+
+<button id="verifyBtn">
+VERIFY PAYMENT
+</button>
+
+<div class="code"
+id="codeBox"></div>
+
+</div>
+<script>
+
+document.getElementById("verifyBtn")
+.addEventListener("click", function(){
+
+    
+    let reference =
+
+    document.getElementById("referenceInput")
+    .value
+    .trim();
+
+    
+    if(reference === "")
+    {
+
+        alert(
+        "Please Enter Reference Number"
+        );
+
+        return;
+    }
+
+    
+    let successfulPayments = [
+
+        "PAY123",
+        "PAY456",
+        "PAY789"
+
+    ];
+
+    
+    let usedReferences =
+
+    JSON.parse(
+    localStorage.getItem("usedReferences")
+    ) || [];
+
+    
+    if(successfulPayments.includes(reference))
+    {
+
+        
+        if(!usedReferences.includes(reference))
+        {
+
+            
+            let uniqueCode =
+
+            "PUB-" +
+
+            Math.floor(
+            100000 + Math.random() * 900000
+            );
+
+            
+            let expiry =
+
+            new Date().getTime() +
+
+            (31 * 24 * 60 * 60 * 1000);
+
+            
+            let codeData = {
+
+                code:uniqueCode,
+
+                expiry:expiry,
+
+                used:false
+
+            };
+
+            
+            localStorage.setItem(
+
+                "publisherCode",
+
+                JSON.stringify(codeData)
+
+            );
+
+            
+            usedReferences.push(reference);
+
+            
+            localStorage.setItem(
+
+                "usedReferences",
+
+                JSON.stringify(usedReferences)
+
+            );
+
+            
+            document.getElementById("codeBox")
+            .innerHTML =
+
+            "YOUR MONTHLY CODE : " +
+
+            uniqueCode +
+
+            "<br><br>VALID FOR 31 DAYS";
+
+            
+            createNotification(uniqueCode);
+
+        }
+        else
+        {
+
+            alert(
+            "Reference Number Already Used"
+            );
+
+        }
+
+    }
+    else
+    {
+
+        alert(
+        "Invalid Or Unsuccessful Payment"
+        );
+
+    }
+
+});
+
+
+
+function createNotification(code)
+{
+
+    
+    let notification =
+
+    document.createElement("div");
+
+    
+    notification.style.position = "fixed";
+
+    notification.style.top = "20px";
+
+    notification.style.right = "20px";
+
+    notification.style.background = "green";
+
+    notification.style.color = "white";
+
+    notification.style.padding = "15px";
+
+    notification.style.borderRadius = "10px";
+
+    notification.style.fontWeight = "bold";
+
+    notification.style.zIndex = "9999";
+
+    notification.innerHTML =
+
+    "YOUR MONTHLY CODE IS : " +
+
+    code;
+
+    
+    document.body.appendChild(notification);
+
+    
+    setTimeout(function(){
+
+        notification.remove();
+
+    }, 8000);
+
+}
+
+
+
+function validateMonthlyCode(inputCode)
+{
+
+    
+    let savedCode =
+
+    JSON.parse(
+    localStorage.getItem("publisherCode")
+    );
+
+    
+    if(savedCode == null)
+    {
+
+        return false;
+    }
+
+    
+    let currentTime =
+    new Date().getTime();
+
+    
+    if(currentTime > savedCode.expiry)
+    {
+
+        alert(
+        "Monthly Code Expired"
+        );
+
+        localStorage.removeItem(
+        "publisherCode"
+        );
+
+        return false;
+    }
+
+    
+    if(savedCode.used === true)
+    {
+
+        alert(
+        "Code Already Used By Another Account"
+        );
+
+        return false;
+    }
+
+    
+    if(inputCode === savedCode.code)
+    {
+
+        
+        savedCode.used = true;
+
+        
+        localStorage.setItem(
+
+            "publisherCode",
+
+            JSON.stringify(savedCode)
+
+        );
+
+        
+        return true;
+    }
+
+    
+    return false;
+}
+
+</script>
+
+</body>
+
+</html>

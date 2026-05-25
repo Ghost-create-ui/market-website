@@ -1,0 +1,663 @@
+<!-- ===================================================== -->
+<!-- FILE : publish.html -->
+<!-- PUBLISHER PAGE -->
+<!-- ===================================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Publish</title>
+
+<style>
+
+body{
+
+    font-family:Arial;
+
+    padding:20px;
+
+    background-image:url("wallpapers/18++.webp");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-attachment:fixed;
+}
+
+.container{
+
+    background:rgba(128,128,128,0.95);
+
+    max-width:700px;
+
+    margin:auto;
+
+    padding:30px;
+
+    border-radius:15px;
+}
+
+input,
+select{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:10px;
+
+    margin-bottom:15px;
+
+    border:1px solid #ccc;
+
+    border-radius:10px;
+
+    font-size:16px;
+}
+
+button{
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    background:black;
+
+    color:white;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    margin-top:10px;
+}
+
+button:hover{
+
+    background:#222;
+}
+
+.error{
+
+    background:red;
+
+    color:white;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    margin-bottom:15px;
+
+    display:none;
+}
+
+.success{
+
+    background:green;
+
+    color:white;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    margin-bottom:15px;
+
+    display:none;
+}
+
+.bookingCard{
+
+    background:white;
+
+    padding:15px;
+
+    margin-top:15px;
+
+    border-radius:10px;
+}
+
+.bookingCard button{
+
+    margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>PUBLISH INFORMATION</h2>
+
+<div class="error"
+id="errorBox"></div>
+
+<div class="success"
+id="successBox"></div>
+
+<div class="success"
+id="bookingBox"
+style="display:none;">
+</div>
+
+<form id="publishForm">
+
+<label>UPLOAD PICTURES</label>
+
+<input type="file"
+id="images"
+multiple
+accept="image/*">
+
+<label>PHONE NUMBER</label>
+
+<input type="text"
+id="phone"
+maxlength="10">
+
+<label>LOCATION</label>
+
+<input type="text"
+id="location">
+
+<label>SHORT TIME PRICE ($)</label>
+
+<input type="number"
+id="shortPrice">
+
+<label>LONG TIME PRICE ($)</label>
+
+<input type="number"
+id="longPrice">
+
+<label>NIGHT PRICE ($)</label>
+
+<input type="number"
+id="nightPrice">
+
+<label>DAY PRICE ($)</label>
+
+<input type="number"
+id="dayPrice">
+
+<label>Public City Location</label>
+
+<select id="city">
+
+<option value="">
+SELECT CITY
+</option>
+
+<option>Harare</option>
+<option>Bulawayo</option>
+<option>Mutare</option>
+<option>Gweru</option>
+<option>Masvingo</option>
+
+</select>
+
+<button type="submit">
+PUBLISH
+</button>
+
+<button type="button"
+onclick="viewBookings()">
+
+VIEW BOOKINGS
+
+</button>
+
+</form>
+
+<!-- ===================================================== -->
+<!-- BOOKINGS SECTION -->
+<!-- ===================================================== -->
+
+<h2 style="margin-top:30px;">
+BOOKING REQUESTS
+</h2>
+
+<div id="bookingRequests"></div>
+
+</div>
+
+<script>
+
+/* ===================================================== */
+/* PUBLISH FORM */
+/* ===================================================== */
+
+document.getElementById("publishForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const errorBox =
+    document.getElementById("errorBox");
+
+    const successBox =
+    document.getElementById("successBox");
+
+    errorBox.style.display = "none";
+
+    successBox.style.display = "none";
+
+    const files =
+    document.getElementById("images").files;
+
+    const phone =
+    document.getElementById("phone").value.trim();
+
+    const location =
+    document.getElementById("location").value.trim();
+
+    const city =
+    document.getElementById("city").value.trim();
+
+    const shortPrice =
+    document.getElementById("shortPrice").value.trim();
+
+    const longPrice =
+    document.getElementById("longPrice").value.trim();
+
+    const nightPrice =
+    document.getElementById("nightPrice").value.trim();
+
+    const dayPrice =
+    document.getElementById("dayPrice").value.trim();
+
+    let missing = [];
+
+    if(files.length === 0){
+
+        missing.push(
+        "Upload at least one picture"
+        );
+    }
+
+    if(phone === ""){
+
+        missing.push(
+        "Phone number missing"
+        );
+    }
+
+    if(location === ""){
+
+        missing.push(
+        "Location missing"
+        );
+    }
+
+    if(city === ""){
+
+        missing.push(
+        "Select city"
+        );
+    }
+
+    if(shortPrice === ""){
+
+        missing.push(
+        "Short time price missing"
+        );
+    }
+
+    if(longPrice === ""){
+
+        missing.push(
+        "Long time price missing"
+        );
+    }
+
+    if(nightPrice === ""){
+
+        missing.push(
+        "Night price missing"
+        );
+    }
+
+    if(dayPrice === ""){
+
+        missing.push(
+        "Day price missing"
+        );
+    }
+
+    if(missing.length > 0){
+
+        errorBox.style.display =
+        "block";
+
+        errorBox.innerHTML =
+
+        "<b>MISSING CONTENT :</b><br><br>" +
+
+        missing.join("<br>");
+
+        return;
+    }
+
+    let imageArray = [];
+
+    let completed = 0;
+
+    for(let i = 0; i < files.length; i++){
+
+        const reader =
+        new FileReader();
+
+        reader.onload = function(event){
+
+            imageArray.push(
+            event.target.result
+            );
+
+            completed++;
+
+            if(completed === files.length){
+
+                saveData();
+            }
+        };
+
+        reader.readAsDataURL(
+        files[i]
+        );
+    }
+
+    function saveData(){
+
+       let data = {
+
+    id: Date.now(),
+
+    images:imageArray,
+
+    phone:phone,
+
+    city:city,
+
+    location:location,
+
+    shortPrice:shortPrice,
+
+    longPrice:longPrice,
+
+    nightPrice:nightPrice,
+
+    dayPrice:dayPrice,
+
+    bookings:[],
+
+    confirmedBookings:[],
+
+    usedReferences:[]
+};
+
+        function viewBookings(){
+
+    const bookingBox =
+
+    document.getElementById(
+    "bookingBox"
+    );
+
+    bookingBox.style.display =
+    "block";
+
+    let publishers =
+
+    JSON.parse(
+    localStorage.getItem(
+    "publishers"
+    )) || [];
+
+    let html = "";
+
+    publishers.forEach((publisher,publisherIndex)=>{
+
+        if(
+        publisher.bookings &&
+        publisher.bookings.length > 0
+        ){
+
+            html +=
+            "<h3>"
+            + publisher.city +
+            "</h3>";
+
+            publisher.bookings.forEach((booking,bookingIndex)=>{
+
+                html +=
+
+                "<div style='background:white;color:black;padding:15px;border-radius:10px;margin-bottom:15px;'>"
+
+                +
+
+                "<p><b>Viewer :</b> "
+                + booking.viewer +
+                "</p>"
+
+                +
+
+                "<p><b>Status :</b> "
+                + booking.status +
+                "</p>"
+
+                +
+
+                "<button onclick='confirmBooking("
+                + publisherIndex +
+                ","
+                + bookingIndex +
+                ")'>CONFIRM BOOKING</button>"
+
+                +
+
+                "</div>";
+            });
+        }
+    });
+
+    if(html === ""){
+
+        html =
+        "NO BOOKINGS AVAILABLE";
+    }
+
+    bookingBox.innerHTML =
+    html;
+}
+
+/* ===================================================== */
+/* CONFIRM BOOKING */
+/* ===================================================== */
+
+function confirmBooking(
+publisherIndex,
+bookingIndex
+){
+
+    let publishers =
+
+    JSON.parse(
+    localStorage.getItem(
+    "publishers"
+    )) || [];
+
+    publishers[
+    publisherIndex
+    ].bookings[
+    bookingIndex
+    ].status = "confirmed";
+
+    localStorage.setItem(
+
+    "publishers",
+
+    JSON.stringify(
+    publishers
+    )
+    );
+
+    alert(
+    "BOOKING CONFIRMED"
+    );
+
+    viewBookings();
+}
+
+        let all =
+
+        JSON.parse(
+        localStorage.getItem(
+        "publishers")
+        ) || [];
+
+        all.push(data);
+
+        localStorage.setItem(
+
+        "publishers",
+
+        JSON.stringify(all)
+
+        );
+
+        successBox.style.display =
+        "block";
+
+        successBox.innerHTML =
+        "PUBLISHED SUCCESSFULLY";
+
+        document.getElementById(
+        "publishForm"
+        ).reset();
+
+        setTimeout(function(){
+
+            window.location.href =
+            "view.html";
+
+        },1500);
+    }
+
+});
+
+/* ===================================================== */
+/* DISPLAY BOOKING REQUESTS */
+/* ===================================================== */
+
+displayBookings();
+
+function displayBookings(){
+
+    const bookingContainer =
+    document.getElementById(
+    "bookingRequests"
+    );
+
+    bookingContainer.innerHTML = "";
+
+    let requests =
+
+    JSON.parse(
+    localStorage.getItem(
+    "bookingRequests")
+    ) || [];
+
+    requests.forEach((request,index)=>{
+
+        if(request.status ===
+        "pending"){
+
+            const div =
+            document.createElement(
+            "div"
+            );
+
+            div.className =
+            "bookingCard";
+
+            div.innerHTML = `
+
+            <h3>
+            Booking Request
+            </h3>
+
+            <p>
+            Viewer wants to book
+            your post.
+            </p>
+
+            <button
+            onclick="confirmBooking(${index})">
+
+            CONFIRM BOOKING
+
+            </button>
+
+            `;
+
+            bookingContainer.appendChild(
+            div
+            );
+        }
+    });
+}
+
+/* ===================================================== */
+/* CONFIRM BOOKING */
+/* ===================================================== */
+
+function confirmBooking(index){
+
+    let requests =
+
+    JSON.parse(
+    localStorage.getItem(
+    "bookingRequests")
+    ) || [];
+
+    requests[index].status =
+    "confirmed";
+
+    localStorage.setItem(
+
+    "bookingRequests",
+
+    JSON.stringify(requests)
+
+    );
+
+    alert(
+    "Booking confirmed successfully."
+    );
+
+    displayBookings();
+}
+
+</script>
+
+</body>
+
+</html>

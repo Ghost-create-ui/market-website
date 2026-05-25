@@ -1,0 +1,326 @@
+<!-- ========================= -->
+<!-- FILE 2 : Market.html -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market.html</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:20px;
+    font-family:Arial, sans-serif;
+    background:#f1f1f1;
+}
+
+.market{
+    max-width:1200px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+}
+
+.product{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.images{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:10px;
+}
+
+.images img{
+    width:170px;
+    height:170px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:6px;
+    background:#007bff;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056cc;
+}
+
+.locked{
+    color:red;
+    font-weight:bold;
+}
+
+.unlocked{
+    color:green;
+    font-weight:bold;
+}
+
+.payBox{
+    display:none;
+    background:#f9f9f9;
+    padding:15px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+.payment-links a{
+    display:block;
+    margin-top:10px;
+    color:#007bff;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.bought{
+    background:red !important;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="market">
+
+<h1>MARKET PRODUCTS</h1>
+
+<div id="productsContainer"></div>
+
+</div>
+
+<script>
+
+let products =
+    JSON.parse(localStorage.getItem("Products")) || [];
+
+let container =
+    document.getElementById("productsContainer");
+
+products.forEach((product,index)=>{
+
+    let imageHTML = "";
+
+    product.images.forEach(img=>{
+
+        imageHTML += `
+            <img src="${img}">
+        `;
+    });
+
+    let card = document.createElement("div");
+
+    card.className = "product";
+
+    card.innerHTML = `
+
+        <h2>${product.seller}</h2>
+
+        <div class="images">
+            ${imageHTML}
+        </div>
+
+        <p>
+            <b>Price Range:</b>
+            $${product.minPrice} - $${product.maxPrice}
+        </p>
+
+        <p>
+            <b>Location:</b>
+            ${product.location || "Not specified"}
+        </p>
+
+        <p class="address locked">
+            Address Locked Until Payment
+        </p>
+
+        <p class="phone locked">
+            Phone Number Locked Until Payment
+        </p>
+
+        <button class="availableBtn">
+            StillAvailable?
+        </button>
+
+        <p>
+            Buyers Interested :
+            <span class="interest">
+                ${product.interested}
+            </span>
+        </p>
+
+        <div class="payBox">
+
+            <h3>
+                Yes its Available
+            </h3>
+
+            <button class="payBtn">
+                PAY
+            </button>
+
+            <div class="payment-links">
+
+                <a href="#">
+                    BANK TRANSFER :
+                    0000000000000000
+                </a>
+
+                <a href="#">
+                    PAYPAL :
+                    000000
+                </a>
+
+                <a href="#">
+                    ECOCASH :
+                    0000000000
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- SELLER ONLY -->
+        <button class="boughtBtn">
+            ${product.bought ? "BOUGHT" : "MARK AS BOUGHT"}
+        </button>
+
+    `;
+
+    container.appendChild(card);
+
+    let availableBtn =
+        card.querySelector(".availableBtn");
+
+    let payBox =
+        card.querySelector(".payBox");
+
+    let interest =
+        card.querySelector(".interest");
+
+    availableBtn.addEventListener("click", function(){
+
+        product.interested++;
+
+        interest.innerText = product.interested;
+
+        localStorage.setItem(
+            "Products",
+            JSON.stringify(products)
+        );
+
+        // SELLER RESPONSE
+
+        let sellerReply = confirm(
+            "Seller Notification: Is this product still available?"
+        );
+
+        if(sellerReply){
+
+            alert("Yes its Available");
+
+            payBox.style.display = "block";
+
+        }else{
+
+            alert("Seller says product unavailable.");
+        }
+
+    });
+
+    // PAYMENT
+
+    let payBtn =
+        card.querySelector(".payBtn");
+
+    payBtn.addEventListener("click", function(){
+
+        let paymentSuccess = confirm(
+            "Simulate successful $5 payment?"
+        );
+
+        if(paymentSuccess){
+
+            card.querySelector(".address").innerHTML =
+                "<span class='unlocked'>Address:</span> "
+                + product.address;
+
+            card.querySelector(".phone").innerHTML =
+                "<span class='unlocked'>Phone:</span> "
+                + product.phone;
+
+            alert("Payment Successful.");
+
+        }else{
+
+            alert(
+                "Payment Failed. Details remain locked."
+            );
+        }
+
+    });
+
+    // SELLER ONLY OPTION
+
+    let boughtBtn =
+        card.querySelector(".boughtBtn");
+
+    if(product.bought){
+
+        boughtBtn.classList.add("bought");
+
+        availableBtn.disabled = true;
+    }
+
+    boughtBtn.addEventListener("click", function(){
+
+        let sellerOnly = confirm(
+            "Seller Only: Mark product as BOUGHT?"
+        );
+
+        if(sellerOnly){
+
+            product.bought = true;
+
+            localStorage.setItem(
+                "Products",
+                JSON.stringify(products)
+            );
+
+            boughtBtn.innerText = "BOUGHT";
+
+            boughtBtn.classList.add("bought");
+
+            availableBtn.disabled = true;
+
+            alert("Product marked as BOUGHT.");
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

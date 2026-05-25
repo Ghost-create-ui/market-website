@@ -1,0 +1,424 @@
+<!-- ===================================================== -->
+<!-- FILE : Market.html -->
+<!-- SIDEWAYS NAVIGATION MARKET PAGE -->
+<!-- ===================================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Market</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+
+    margin:0;
+
+    padding:20px;
+
+    font-family:Arial;
+
+     background-image:url("wallpapers/money.webp");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-attachment:fixed;
+
+    overflow:hidden;
+}
+
+h1{
+
+    text-align:center;
+
+    margin-bottom:20px;
+}
+
+/* HORIZONTAL PAGE CONTAINER */
+
+.slider-container{
+
+    width:100%;
+
+    overflow-x:auto;
+
+    overflow-y:hidden;
+
+    white-space:nowrap;
+
+    scroll-behavior:smooth;
+
+    height:88vh;
+}
+
+/* EACH PAGE */
+
+.page{
+
+    width:100vw;
+
+    height:85vh;
+
+    display:inline-grid;
+
+    grid-template-columns:
+    repeat(5,1fr);
+
+    grid-template-rows:
+    repeat(3,1fr);
+
+    gap:15px;
+
+    padding-right:30px;
+
+    vertical-align:top;
+}
+
+/* PRODUCT CARD */
+
+.card{
+
+    background:white;
+
+    border-radius:10px;
+
+    padding:10px;
+
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+    transition:0.3s;
+}
+
+.card:hover{
+
+    transform:scale(1.02);
+}
+
+.card img{
+
+    width:100%;
+
+    height:130px;
+
+    object-fit:cover;
+
+    border-radius:10px;
+}
+
+.card h3{
+
+    margin:5px 0;
+}
+
+.card p{
+
+    font-size:12px;
+
+    margin:4px 0;
+}
+
+button{
+
+    width:100%;
+
+    padding:8px;
+
+    border:none;
+
+    border-radius:5px;
+
+    margin-top:5px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-weight:bold;
+}
+
+.available-btn{
+
+    background:#007bff;
+}
+
+.bought-btn{
+
+    background:red;
+}
+
+/* SIDE NAVIGATION BUTTONS */
+
+.navigation{
+
+    position:fixed;
+
+    top:50%;
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    transform:translateY(-50%);
+
+    pointer-events:none;
+}
+
+.navigation button{
+
+    width:50px;
+
+    height:50px;
+
+    border-radius:50%;
+
+    font-size:20px;
+
+    pointer-events:auto;
+
+    background:black;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>MARKET PRODUCTS</h1>
+
+<div class="slider-container"
+id="sliderContainer">
+
+</div>
+
+<div class="navigation">
+
+<button onclick="scrollLeftPage()">
+❮
+</button>
+
+<button onclick="scrollRightPage()">
+❯
+</button>
+
+</div>
+
+<script>
+
+// GET PRODUCTS
+
+const products =
+JSON.parse(
+localStorage.getItem("Products")
+) || [];
+
+const sliderContainer =
+document.getElementById("sliderContainer");
+
+
+// 15 PRODUCTS PER PAGE
+
+const productsPerPage = 15;
+
+const totalPages =
+Math.ceil(
+products.length / productsPerPage
+);
+
+
+// CREATE PAGES
+
+for(let p = 0; p < totalPages; p++){
+
+    const page =
+    document.createElement("div");
+
+    page.className = "page";
+
+    const start =
+    p * productsPerPage;
+
+    const end =
+    start + productsPerPage;
+
+    const pageProducts =
+    products.slice(start,end);
+
+    pageProducts.forEach((product,index)=>{
+
+        const card =
+        document.createElement("div");
+
+        card.className = "card";
+
+        card.innerHTML = `
+
+        <img src="${product.images[0]}">
+
+        <h3>${product.seller}</h3>
+
+        <p>
+        Price :
+        $${product.minPrice}
+        -
+        $${product.maxPrice}
+        </p>
+
+        <p>
+        Location :
+        ${product.location || "Not Specified"}
+        </p>
+
+        <p>
+        Interested Buyers :
+        ${product.interested}
+        </p>
+
+        <button class="available-btn">
+        StillAvailable?
+        </button>
+
+        <button class="bought-btn">
+        ${product.bought ? "BOUGHT" : "MARK AS BOUGHT"}
+        </button>
+
+        `;
+
+        page.appendChild(card);
+
+        // OPEN PRODUCT DETAILS
+
+        card.addEventListener("click",
+        function(){
+
+            localStorage.setItem(
+            "selectedProduct",
+            JSON.stringify(product)
+            );
+
+            window.location.href =
+            "zoomedproducts.html";
+        });
+
+
+        // STILL AVAILABLE BUTTON
+
+        card.querySelector(".available-btn")
+        .addEventListener("click",
+        function(e){
+
+            e.stopPropagation();
+
+            product.interested++;
+
+            localStorage.setItem(
+            "Products",
+            JSON.stringify(products)
+            );
+
+            let sellerReply =
+            confirm(
+            "Seller : Is product still available?"
+            );
+
+            if(sellerReply){
+
+                let pay =
+                confirm(
+                "Yes its Available. PAY?"
+                );
+
+                if(pay){
+
+                    alert(
+                    "Continue to payment page"
+                    );
+                }
+            }
+
+            location.reload();
+
+        });
+
+
+        // BOUGHT BUTTON
+
+        card.querySelector(".bought-btn")
+        .addEventListener("click",
+        function(e){
+
+            e.stopPropagation();
+
+            let sellerOnly =
+            confirm(
+            "Seller Only : Mark Product BOUGHT?"
+            );
+
+            if(sellerOnly){
+
+                product.bought = true;
+
+                localStorage.setItem(
+                "Products",
+                JSON.stringify(products)
+                );
+
+                location.reload();
+            }
+
+        });
+
+    });
+
+    sliderContainer.appendChild(page);
+}
+
+
+// SIDEWAYS NAVIGATION
+
+function scrollRightPage(){
+
+    sliderContainer.scrollBy({
+
+        left:window.innerWidth,
+
+        behavior:"smooth"
+    });
+}
+
+function scrollLeftPage(){
+
+    sliderContainer.scrollBy({
+
+        left:-window.innerWidth,
+
+        behavior:"smooth"
+    });
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,352 @@
+<!-- register.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Register</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background-image:url("wallpapers/writing.webp");
+    background-size:cover;
+}
+
+/* ======================= */
+/* CONTAINER */
+/* ======================= */
+
+.container{
+
+    width:350px;
+
+    margin:100px auto;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:10px;
+
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+}
+
+/* ======================= */
+/* INPUTS */
+/* ======================= */
+
+input{
+
+    width:100%;
+
+    padding:10px;
+
+    margin:10px 0;
+
+    font-size:16px;
+}
+
+/* ======================= */
+/* BUTTON */
+/* ======================= */
+
+button{
+
+    width:100%;
+
+    padding:12px;
+
+    background:green;
+
+    color:white;
+
+    border:none;
+
+    cursor:pointer;
+
+    font-size:16px;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+/* ======================= */
+/* MESSAGE */
+/* ======================= */
+
+#message{
+
+    margin-top:15px;
+
+    text-align:center;
+
+    font-weight:bold;
+}
+
+/* ======================= */
+/* USERNAME SUGGESTIONS */
+/* ======================= */
+
+#suggestions{
+
+    margin-top:10px;
+
+    color:blue;
+
+    font-size:14px;
+}
+
+.suggestion{
+
+    cursor:pointer;
+
+    display:inline-block;
+
+    margin:5px;
+
+    padding:5px 10px;
+
+    background:#e0e0e0;
+
+    border-radius:5px;
+}
+
+.suggestion:hover{
+    background:orange;
+    color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Create Account</h2>
+
+    <form id="registerForm">
+
+        <!-- USERNAME -->
+
+        <input type="text"
+        id="username"
+        placeholder="Enter Username"
+        required>
+
+        <!-- EMAIL -->
+
+        <input type="email"
+        id="email"
+        placeholder="Enter Email"
+        required>
+
+        <!-- PASSWORD -->
+
+        <input type="password"
+        id="password"
+        placeholder="Enter Password"
+        required>
+
+        <!-- BUTTON -->
+
+        <button type="submit">
+            Register
+        </button>
+
+    </form>
+
+    <!-- MESSAGE -->
+
+    <div id="message"></div>
+
+    <!-- USERNAME SUGGESTIONS -->
+
+    <div id="suggestions"></div>
+
+</div>
+
+<script>
+
+/* ======================= */
+/* REGISTER FORM */
+/* ======================= */
+
+document.getElementById(
+"registerForm"
+).addEventListener(
+"submit",
+function(e){
+
+    e.preventDefault();
+
+    let username =
+    document.getElementById(
+    "username"
+    ).value.trim();
+
+    let email =
+    document.getElementById(
+    "email"
+    ).value.trim();
+
+    let password =
+    document.getElementById(
+    "password"
+    ).value;
+
+    let message =
+    document.getElementById(
+    "message"
+    );
+
+    let suggestionsBox =
+    document.getElementById(
+    "suggestions"
+    );
+
+    /* CLEAR OLD SUGGESTIONS */
+
+    suggestionsBox.innerHTML = "";
+
+    /* GET USERS */
+
+    let users =
+    JSON.parse(
+    localStorage.getItem("users")
+    ) || [];
+
+    /* CHECK USERNAME */
+
+    let usernameExists =
+    users.some(user =>
+    user.username.toLowerCase()
+    ===
+    username.toLowerCase()
+    );
+
+    /* CHECK EMAIL */
+
+    let emailExists =
+    users.some(user =>
+    user.email.toLowerCase()
+    ===
+    email.toLowerCase()
+    );
+
+    /* USERNAME TAKEN */
+
+    if(usernameExists){
+
+        message.style.color = "red";
+
+        message.innerHTML =
+        "Username already taken";
+
+        /* USERNAME SUGGESTIONS */
+
+        let suggestions = [
+
+            username + "123",
+
+            username + "_official",
+
+            username + Math.floor(
+            Math.random() * 1000
+            ),
+
+            username + "_1",
+
+            "real_" + username
+
+        ];
+
+        suggestionsBox.innerHTML =
+        "<b>Suggested Usernames:</b><br>";
+
+        suggestions.forEach(name => {
+
+            let span =
+            document.createElement("span");
+
+            span.className =
+            "suggestion";
+
+            span.innerHTML = name;
+
+            /* CLICK SUGGESTION */
+
+            span.onclick = function(){
+
+                document.getElementById(
+                "username"
+                ).value = name;
+            };
+
+            suggestionsBox.appendChild(span);
+        });
+
+        return;
+    }
+
+    /* EMAIL TAKEN */
+
+    if(emailExists){
+
+        message.style.color = "red";
+
+        message.innerHTML =
+        "Email already registered";
+
+        return;
+    }
+
+    /* SAVE USER */
+
+    let newUser = {
+
+        username: username,
+
+        email: email,
+
+        password: password
+    };
+
+    users.push(newUser);
+
+    localStorage.setItem(
+    "users",
+    JSON.stringify(users)
+    );
+
+    /* SUCCESS MESSAGE */
+
+    message.style.color = "green";
+
+    message.innerHTML =
+    "Registration Successful";
+
+    /* CLEAR FORM */
+
+    document.getElementById(
+    "registerForm"
+    ).reset();
+});
+
+</script>
+
+</body>
+</html>

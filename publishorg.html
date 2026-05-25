@@ -1,0 +1,339 @@
+<!-- ===================================================== -->
+<!-- FILE : publish.html -->
+<!-- PUBLISHER PAGE -->
+<!-- ===================================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Publish</title>
+
+<style>
+
+body{
+
+    font-family:Arial;
+
+    padding:20px;
+
+    background-image:url("wallpapers/18++.webp");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-attachment:fixed;
+}
+
+.container{
+
+    background:grey;
+
+    max-width:700px;
+
+    margin:auto;
+
+    padding:30px;
+
+    border-radius:15px;
+}
+
+input,
+select{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:10px;
+
+    margin-bottom:15px;
+
+    border:1px solid #ccc;
+
+    border-radius:10px;
+}
+
+button{
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    background:black;
+
+    color:white;
+
+    border-radius:10px;
+
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>PUBLISH INFORMATION</h2>
+
+<form id="publishForm">
+
+<label>UPLOAD PICTURES</label>
+
+<input type="file"
+id="images"
+multiple
+accept="image/*">
+
+<label>PHONE NUMBER</label>
+
+<input type="text"
+id="phone"
+maxlength="10"
+required>
+
+<label>LOCATION</label>
+
+<input type="text"
+id="location"
+required>
+
+<label>SHORT TIME PRICE ($)</label>
+
+<input type="number"
+id="shortPrice"
+required>
+
+<label>LONG TIME PRICE ($)</label>
+
+<input type="number"
+id="longPrice"
+required>
+
+<label>NIGHT PRICE ($)</label>
+
+<input type="number"
+id="nightPrice"
+required>
+
+<label>DAY PRICE ($)</label>
+
+<input type="number"
+id="dayPrice"
+required>
+
+<label>Public City Location</label>
+
+<select id="city">
+
+<!-- A TO Z -->
+
+<option>Alaska</option>
+<option>Alisupi</option>
+<option>Antelope Mine</option>
+<option>Arcturus</option>
+<option>Banket</option>
+<option>Battlefields</option>
+<option>Beatrice</option>
+<option>Bembezi</option>
+<option>Bindura</option>
+<option>Binga village</option>
+<option>Birchenough Bridge</option>
+<option>Blanket Mine</option>
+<option>Bradfield</option>
+<option>Bromley</option>
+<option>Brunapeg</option>
+<option>Buhera</option>
+<option>Caesar</option>
+<option>Cashel</option>
+<option>Centenary</option>
+<option>Chakari</option>
+<option>Charara</option>
+<option>Chatsworth</option>
+<option>Chegutu</option>
+<option>Chibwedziva</option>
+<option>Chikuku</option>
+<option>Chimanimani</option>
+<option>Chinhoyi</option>
+<option>Chipinge</option>
+<option>Chiredzi</option>
+<option>Chirundu</option>
+<option>Chivhu</option>
+<option>Colleen Bawn</option>
+<option>Concession</option>
+<option>Dakamela</option>
+<option>Darwendale</option>
+<option>Dete</option>
+<option>Domboshava</option>
+<option>Dorowa</option>
+<option>Eastnor</option>
+<option>Esigodini</option>
+<option>Figtree</option>
+<option>Filabusi</option>
+<option>Gokwe Centre</option>
+<option>Golden Valley</option>
+<option>Goromonzi</option>
+<option>Gumira</option>
+<option>Guruve</option>
+<option>Gwanda</option>
+<option>Gweru</option>
+<option>Hauna</option>
+<option>Headlands</option>
+<option>Inyati</option>
+<option>Jotsholo</option>
+<option>Juliasdale</option>
+<option>Kadoma</option>
+<option>Kamativi</option>
+<option>Kariba</option>
+<option>Karoi</option>
+<option>Kazungula</option>
+<option>Kezi</option>
+<option>Kwekwe</option>
+<option>Lalapanzi</option>
+<option>Lonely Mine</option>
+<option>Macheke</option>
+<option>Madziwa Mine</option>
+<option>Magunje</option>
+<option>Makuti</option>
+<option>Manama</option>
+<option>Marondera</option>
+<option>Mashava</option>
+<option>Masvingo</option>
+<option>Matetsi</option>
+<option>Mazowe</option>
+<option>Mlibizi</option>
+<option>Mount Darwin</option>
+<option>Mount Hampden</option>
+<option>Mount Selinda</option>
+<option>Mpandamatenga</option>
+<option>Mtare</option>
+<option>Mukumbura</option>
+<option>Murewa</option>
+<option>Mutambara</option>
+<option>Mutare</option>
+<option>Mutoko</option>
+<option>Mvurwi</option>
+<option>Nyanga</option>
+<option>Nyamandhlovu</option>
+<option>Nyamapanda</option>
+<option>Nyanyadzi</option>
+<option>Nyazura</option>
+<option>Norton</option>
+<option>Odzi</option>
+<option>Penhalonga</option>
+<option>Plumtree</option>
+<option>Queen's Mine</option>
+<option>Raffingora</option>
+<option>Renco</option>
+<option>Rocky Spruit</option>
+<option>Rusape</option>
+<option>Ruwa</option>
+<option>Sakubva</option>
+<option>Sanyati</option>
+<option>Selous</option>
+<option>Shamva</option>
+<option>Shangani</option>
+<option>Shurugwi</option>
+<option>Silobela</option>
+<option>Somabhula</option>
+<option>Tengenenge</option>
+<option>Triangle</option>
+<option>Troutbeck</option>
+<option>Tuli</option>
+<option>Victoria Falls</option>
+<option>Zvishavane</option>
+
+</select>
+
+<button type="submit">
+PUBLISH
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+document.getElementById("publishForm")
+.addEventListener("submit",
+function(e){
+
+    e.preventDefault();
+
+    const files =
+    document.getElementById("images").files;
+
+    let imageArray = [];
+
+    for(let i=0;i<files.length;i++){
+
+        imageArray.push(
+        URL.createObjectURL(files[i])
+        );
+    }
+
+    let data = {
+
+        images:imageArray,
+
+        phone:
+        document.getElementById("phone").value,
+
+        city:
+        document.getElementById("city").value,
+
+        location:
+        document.getElementById("location").value,
+
+        shortPrice:
+        document.getElementById("shortPrice").value,
+
+        longPrice:
+        document.getElementById("longPrice").value,
+
+        nightPrice:
+        document.getElementById("nightPrice").value,
+
+        dayPrice:
+        document.getElementById("dayPrice").value,
+
+        bookings:[]
+    };
+
+    let all =
+    JSON.parse(localStorage.getItem("publishers"))
+    || [];
+
+    all.push(data);
+
+    localStorage.setItem(
+    "publishers",
+    JSON.stringify(all)
+    );
+
+    alert("PUBLISHED SUCCESSFULLY");
+
+    window.location.href =
+    "view.html";
+});
+
+</script>
+
+</body>
+
+</html>

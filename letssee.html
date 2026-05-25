@@ -1,0 +1,857 @@
+<!-- ===================================================== -->
+<!-- FILE : letssee.html -->
+<!-- FULL PRODUCT VIEW -->
+<!-- ===================================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>FULL VIEW</title>
+
+<style>
+
+body{
+
+    font-family:Arial, sans-serif;
+
+    background:#f5f5f5;
+
+    padding:20px;
+}
+
+.container{
+
+    max-width:1000px;
+
+    margin:auto;
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+.main-image{
+
+    width:100%;
+
+    height:500px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+    margin-bottom:20px;
+}
+
+.gallery{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-bottom:20px;
+
+    flex-wrap:wrap;
+}
+
+.gallery img{
+
+    width:120px;
+
+    height:120px;
+
+    object-fit:cover;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    border:2px solid transparent;
+}
+
+.gallery img:hover{
+
+    border:2px solid black;
+}
+
+h1{
+
+    margin-bottom:15px;
+}
+
+ul{
+
+    list-style:none;
+
+    margin-top:15px;
+}
+
+ul li{
+
+    padding:8px 0;
+
+    font-size:18px;
+}
+
+/* ===================================================== */
+/* LOCKED CONTENT */
+/* ===================================================== */
+
+.locked{
+
+    filter:blur(8px);
+
+    user-select:none;
+
+    pointer-events:none;
+}
+
+.lockBox{
+
+    background:#f0f0f0;
+
+    padding:20px;
+
+    border-radius:10px;
+
+    margin-top:15px;
+}
+
+/* ===================================================== */
+/* BUTTONS */
+/* ===================================================== */
+
+button{
+
+    margin-top:20px;
+
+    padding:12px 20px;
+
+    border:none;
+
+    background:black;
+
+    color:white;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    width:100%;
+
+    font-size:16px;
+}
+
+button:hover{
+
+    background:#333;
+}
+
+/* ===================================================== */
+/* INPUT */
+/* ===================================================== */
+
+input{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:10px;
+
+    border-radius:10px;
+
+    border:1px solid #ccc;
+
+    font-size:16px;
+}
+
+/* ===================================================== */
+/* NOTIFICATIONS */
+/* ===================================================== */
+
+.notice{
+
+    padding:15px;
+
+    border-radius:10px;
+
+    margin-top:15px;
+
+    display:none;
+
+    font-size:16px;
+}
+
+.success{
+
+    background:green;
+
+    color:white;
+}
+
+.error{
+
+    background:red;
+
+    color:white;
+}
+
+.warning{
+
+    background:orange;
+
+    color:black;
+}
+
+.info{
+
+    background:#2196f3;
+
+    color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <img id="mainImage"
+    class="main-image">
+
+    <div class="gallery"
+    id="gallery"></div>
+
+    <h1 id="city"></h1>
+
+    <!-- ===================================================== -->
+    <!-- LOCKED INFORMATION -->
+    <!-- ===================================================== -->
+
+    <div class="lockBox">
+
+        <div id="lockedContent"
+        class="locked">
+
+            <p id="location"></p>
+
+            <p id="phone"></p>
+
+            <ul>
+
+                <li id="short"></li>
+
+                <li id="long"></li>
+
+                <li id="night"></li>
+
+                <li id="day"></li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- NOTIFICATION BOXES -->
+    <!-- ===================================================== -->
+
+    <div class="notice success"
+    id="successBox"></div>
+
+    <div class="notice error"
+    id="errorBox"></div>
+
+    <div class="notice warning"
+    id="warningBox"></div>
+
+    <div class="notice info"
+    id="infoBox"></div>
+
+    <!-- ===================================================== -->
+    <!-- BOOK NOW -->
+    <!-- ===================================================== -->
+
+    <button onclick="bookNow()">
+
+    BOOK NOW
+
+    </button>
+
+    <!-- ===================================================== -->
+    <!-- PAYMENT SECTION -->
+    <!-- ===================================================== -->
+
+    <div id="paymentSection"
+    style="display:none;">
+
+        <h3>
+        Publisher Confirmed Booking
+        </h3>
+
+        <p>
+        Pay $1 to unlock contact information
+        </p>
+
+        <button onclick="payNow()">
+
+        PAY $1
+
+        </button>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- VERIFY SECTION -->
+    <!-- ===================================================== -->
+
+    <div id="verifySection"
+    style="display:none;">
+
+        <h3>
+        ENTER PAYMENT REFERENCE CODE
+        </h3>
+
+        <input type="text"
+        id="referenceInput"
+        placeholder="Enter reference code">
+
+        <button onclick="verifyReference()">
+
+        VERIFY CODE
+
+        </button>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- BACK BUTTON -->
+    <!-- ===================================================== -->
+
+    <button onclick="goBack()">
+
+    BACK
+
+    </button>
+
+    <!-- ===================================================== -->
+    <!-- DEMO CONFIRM BUTTON -->
+    <!-- ===================================================== -->
+
+    <button onclick="simulatePublisherConfirm()">
+
+    SIMULATE PUBLISHER CONFIRM
+
+    </button>
+
+</div>
+
+<script>
+
+/* ===================================================== */
+/* GET PRODUCT */
+/* ===================================================== */
+
+const product =
+
+JSON.parse(
+localStorage.getItem(
+"selectedProduct"
+));
+
+/* ===================================================== */
+/* DISPLAY PRODUCT */
+/* ===================================================== */
+
+document.getElementById(
+"mainImage"
+).src = product.images[0];
+
+document.getElementById(
+"city"
+).innerText = product.city;
+
+document.getElementById(
+"location"
+).innerHTML =
+
+"<strong>Location :</strong> "
++ product.location;
+
+document.getElementById(
+"phone"
+).innerHTML =
+
+"<strong>Phone :</strong> "
++ product.phone;
+
+document.getElementById(
+"short"
+).innerText =
+
+"Short Time : $"
++ product.shortPrice;
+
+document.getElementById(
+"long"
+).innerText =
+
+"Long Time : $"
++ product.longPrice;
+
+document.getElementById(
+"night"
+).innerText =
+
+"Night : $"
++ product.nightPrice;
+
+document.getElementById(
+"day"
+).innerText =
+
+"Day : $"
++ product.dayPrice;
+
+/* ===================================================== */
+/* IMAGE GALLERY */
+/* ===================================================== */
+
+const gallery =
+document.getElementById(
+"gallery"
+);
+
+product.images.forEach((img)=>{
+
+    const image =
+    document.createElement(
+    "img"
+    );
+
+    image.src = img;
+
+    image.onclick = function(){
+
+        document.getElementById(
+        "mainImage"
+        ).src = img;
+    };
+
+    gallery.appendChild(
+    image
+    );
+});
+
+/* ===================================================== */
+/* BOOK NOW */
+/* ===================================================== */
+
+function bookNow(){
+
+    localStorage.setItem(
+
+    "bookingStatus",
+
+    "pending"
+
+    );
+
+    showWarning(
+
+    "Booking request sent to publisher."
+
+    );
+}
+
+/* ===================================================== */
+/* SIMULATE PUBLISHER CONFIRM */
+/* ===================================================== */
+
+function simulatePublisherConfirm(){
+
+    localStorage.setItem(
+
+    "bookingStatus",
+
+    "confirmed"
+
+    );
+
+    checkBookingStatus();
+}
+
+/* ===================================================== */
+/* CHECK STATUS */
+/* ===================================================== */
+
+function checkBookingStatus(){
+
+    const status =
+
+    localStorage.getItem(
+    "bookingStatus"
+    );
+
+    if(status === "confirmed"){
+
+        document.getElementById(
+        "paymentSection"
+        ).style.display =
+        "block";
+
+        showSuccess(
+
+        "Publisher confirmed your booking."
+
+        );
+    }
+}
+
+setInterval(
+checkBookingStatus,
+2000
+);
+
+/* ===================================================== */
+/* PAY NOW */
+/* ===================================================== */
+
+function payNow(){
+
+    /* CREATE UNIQUE REFERENCE */
+
+    const reference =
+
+    "REF" +
+
+    Math.floor(
+    100000 +
+    Math.random() * 900000
+    );
+
+    /* SAVE REFERENCE */
+
+    localStorage.setItem(
+
+    "paymentReference",
+
+    reference
+
+    );
+
+    localStorage.setItem(
+
+    "referenceUsed",
+
+    "false"
+
+    );
+
+    showSuccess(
+
+    "Payment successful. Your reference code is : "
+
+    + reference
+
+    );
+
+    document.getElementById(
+    "verifySection"
+    ).style.display =
+    "block";
+}
+
+/* ===================================================== */
+/* VERIFY REFERENCE */
+/* ===================================================== */
+
+function verifyReference(){
+
+    const enteredCode =
+
+    document.getElementById(
+    "referenceInput"
+    ).value.trim();
+
+    const savedCode =
+
+    localStorage.getItem(
+    "paymentReference"
+    );
+
+    const usedStatus =
+
+    localStorage.getItem(
+    "referenceUsed"
+    );
+
+  
+
+const publishers =
+
+JSON.parse(
+localStorage.getItem(
+"publishers"
+)) || [];
+
+let used = false;
+
+publishers.forEach((publisher)=>{
+
+    if(
+    publisher.usedReferences &&
+    publisher.usedReferences.includes(
+    enteredCode
+    )
+    ){
+
+        used = true;
+    }
+});
+
+if(used){
+
+    showError(
+
+    "Reference number already used."
+
+    );
+
+    return;
+}
+
+    /* CHECK IF USED */
+
+    if(usedStatus === "true"){
+
+        showError(
+
+        "Reference code already used."
+
+        );
+
+        return;
+    }
+
+    /* CHECK IF CORRECT */
+
+    if(enteredCode === savedCode){
+
+        localStorage.setItem(
+
+        "referenceUsed",
+
+        "true"
+
+        );
+
+        unlockInformation();
+
+    }else{
+
+        showError(
+
+        "Incorrect reference code."
+
+        );
+    }
+}
+
+/* ===================================================== */
+/* UNLOCK INFORMATION */
+/* ===================================================== */
+
+function unlockInformation(){
+
+    const publishers =
+
+    JSON.parse(
+    localStorage.getItem(
+    "publishers"
+    )) || [];
+
+    const savedCode =
+
+    localStorage.getItem(
+    "paymentReference"
+    );
+
+    /* SAVE USED REFERENCE */
+
+    publishers.forEach((publisher)=>{
+
+        if(!publisher.usedReferences){
+
+            publisher.usedReferences = [];
+        }
+
+        publisher.usedReferences.push(
+        savedCode
+        );
+    });
+
+    localStorage.setItem(
+
+    "publishers",
+
+    JSON.stringify(
+    publishers
+    )
+    );
+
+    /* SHOW CONTACT BAR */
+
+    const infoBox =
+
+    document.getElementById(
+    "infoBox"
+    );
+
+    infoBox.style.display =
+    "block";
+
+    infoBox.innerHTML =
+
+    "<b>PHONE :</b> "
+    + product.phone +
+
+    "<br><br>" +
+
+    "<b>LOCATION :</b> "
+    + product.location +
+
+    "<br><br>" +
+
+    "ACCESS AVAILABLE FOR 5 MINUTES";
+
+    /* REMOVE AFTER 5 MINUTES */
+
+    setTimeout(function(){
+
+        infoBox.style.display =
+        "none";
+
+        showWarning(
+
+        "ACCESS EXPIRED"
+
+        );
+
+    },300000);
+
+    showSuccess(
+
+    "REFERENCE VERIFIED SUCCESSFULLY"
+
+    );
+}
+    /* LOCK AGAIN AFTER 5 MINUTES */
+
+    setTimeout(function(){
+
+        document.getElementById(
+        "lockedContent"
+        ).classList.add(
+        "locked"
+        );
+
+        showWarning(
+
+        "5 minutes expired. Access locked again."
+
+        );
+
+    },300000);
+
+
+/* ===================================================== */
+/* MESSAGE FUNCTIONS */
+/* ===================================================== */
+
+function showSuccess(message){
+
+    const box =
+
+    document.getElementById(
+    "successBox"
+    );
+
+    box.style.display =
+    "block";
+
+    box.innerHTML = message;
+}
+
+function showError(message){
+
+    const box =
+
+    document.getElementById(
+    "errorBox"
+    );
+
+    box.style.display =
+    "block";
+
+    box.innerHTML = message;
+}
+
+function showWarning(message){
+
+    const box =
+
+    document.getElementById(
+    "warningBox"
+    );
+
+    box.style.display =
+    "block";
+
+    box.innerHTML = message;
+}
+
+function showInfo(message){
+
+    const box =
+
+    document.getElementById(
+    "infoBox"
+    );
+
+    box.style.display =
+    "block";
+
+    box.innerHTML = message;
+}
+
+/* ===================================================== */
+/* BACK BUTTON */
+/* ===================================================== */
+
+function goBack(){
+
+    window.location.href =
+    "view.html";
+}
+
+</script>
+
+</body>
+
+</html>

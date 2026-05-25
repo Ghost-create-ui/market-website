@@ -1,0 +1,250 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login System</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f2f2f2;
+        }
+
+        .container{
+            width:350px;
+            margin:100px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:blue;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+         .slideshow{
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        z-index:-1;
+    }
+
+    .slideshow img{
+        position:absolute;
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        opacity:0;
+        animation:slideShow 25s infinite;
+    }
+
+    /* Timing for each image */
+    .slideshow img:nth-child(1){
+        animation-delay:0s;
+    }
+
+    .slideshow img:nth-child(2){
+        animation-delay:5s;
+    }
+
+    .slideshow img:nth-child(3){
+        animation-delay:10s;
+    }
+
+    .slideshow img:nth-child(4){
+        animation-delay:15s;
+    }
+
+    .slideshow img:nth-child(5){
+        animation-delay:20s;
+    }
+
+    /* Animation */
+    @keyframes slideShow{
+
+        0%{
+            opacity:0;
+        }
+
+        10%{
+            opacity:1;
+        }
+
+        30%{
+            opacity:1;
+        }
+
+        40%{
+            opacity:0;
+        }
+
+        100%{
+            opacity:0;
+        }
+    }
+
+        button:hover{
+            background:darkblue;
+        }
+
+        .links{
+            margin-top:15px;
+            text-align:center;
+        }
+
+        .error{
+            color:red;
+            text-align:center;
+        }
+
+        .success{
+            color:green;
+            text-align:center;
+        }
+    </style>
+</head>
+ 
+<body>
+
+     <div class="slideshow">
+
+    <img src="wallpapers/market1.webp" alt="">
+    <img src="wallpapers/MARKET2.webp" alt="">
+    <img src="wallpapers/market3.webp" alt="">
+    <img src="wallpapers/market4.webp" alt="">
+    <img src="wallpapers/market5.webp" alt="">
+
+</div>
+
+<div class="container">
+
+    <h2>Login Form</h2>
+
+    <div id="message"></div>
+
+    <form id="loginForm">
+
+        <input type="text" id="username" placeholder="Enter Username" required>
+
+        <input type="password" id="password" placeholder="Enter Password" required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <div class="links">
+        <p>
+            Don't have an account?
+            <a href="register.html">Register</a>
+        </p>
+
+        <p>
+            <a href="#" onclick="recoverPassword()">Forgot Password?</a>
+        </p>
+    </div>
+
+</div>
+
+<script>
+
+    // DATABASE (Simulation)
+    // In real systems this data comes from MySQL database
+
+    let users = [
+        {
+            username: "Exodus",
+            password: "Pass123",
+            email: "exodus@gmail.com"
+        },
+
+        {
+            username: "Admin",
+            password: "Admin123",
+            email: "admin@gmail.com"
+        }
+    ];
+
+
+    // LOGIN VALIDATION
+
+    document.getElementById("loginForm").addEventListener("submit", function(e){
+
+        e.preventDefault();
+
+        let username = document.getElementById("username").value;
+        let password = document.getElementById("password").value;
+
+        let message = document.getElementById("message");
+
+        // Case-sensitive validation
+        let validUser = users.find(user =>
+            user.username === username &&
+            user.password === password
+        );
+
+        if(validUser){
+
+            message.innerHTML =
+            "<p class='success'>Login Successful</p>";
+
+            // Redirect to next page
+            window.location.href = "home.html";
+
+        }else{
+
+            message.innerHTML =
+            "<p class='error'>Wrong username or password</p>";
+        }
+
+    });
+
+
+
+    // PASSWORD RECOVERY
+
+    function recoverPassword(){
+
+        let email = prompt("Enter your registered email:");
+
+        let foundUser = users.find(user =>
+            user.email === email
+        );
+
+        if(foundUser){
+
+            // Simulating sending password to email
+            alert(
+                "Email has been successfully recognised\n\n" +
+                "Password: " + foundUser.password
+            );
+
+        }else{
+
+            alert("Wrong Unrecognised");
+        }
+    }
+
+</script>
+
+</body>
+</html>

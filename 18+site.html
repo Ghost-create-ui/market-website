@@ -1,0 +1,346 @@
+<!-- ===================================================== -->
+<!-- FILE : index.html -->
+<!-- HOME PAGE WITH 3 CATEGORIES -->
+<!-- ===================================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>HOME</title>
+
+<style>
+
+ 
+
+
+body{
+
+    margin:0;
+
+    font-family:Arial;
+
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:100vh;
+
+     background-image:url("wallpapers/firstwap.webp");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-attachment:fixed;
+}
+
+.container{
+
+    width:90%;
+
+    max-width:900px;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+}
+
+.card1{
+
+        background-image:url("wallpapers/class1wap.webp");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    padding:20px;
+
+    border-radius:10px;
+
+    
+
+
+
+    
+
+    padding:40px 20px;
+
+    border-radius:15px;
+
+    
+
+    text-align:center;
+
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.card1 p{
+
+    color:red;
+
+    font-family:Arial;
+
+    font-size:18px;
+
+    text-shadow:2px 2px 4px black;
+}
+
+.card2 p{
+
+    color:red;
+
+    font-family:Arial;
+
+    font-size:18px;
+
+    text-shadow:2px 2px 4px black;
+}
+
+.card3 p{
+
+    color:red;
+
+    font-family:Arial;
+
+    font-size:18px;
+
+    text-shadow:2px 2px 4px black;
+}
+
+.card2{
+
+        background-image:url("wallpapers/class2wap.webp");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    padding:20px;
+
+    border-radius:10px;
+
+    
+
+
+
+    
+
+    padding:40px 20px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+.card1 h2{
+
+    color:red;
+
+    font-family:Arial;
+
+    font-size:18px;
+
+    text-shadow:2px 2px 4px black;
+}
+
+.card2 h2{
+
+    color:red;
+
+    font-family:Arial;
+
+    font-size:18px;
+
+    text-shadow:2px 2px 4px black;
+}
+
+.card3 h2{
+
+    color:red;
+
+    font-family:Arial;
+
+    font-size:18px;
+
+    text-shadow:2px 2px 4px black;
+}
+
+.card3{
+
+        background-image:url("wallpapers/class3wap.webp");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    padding:20px;
+
+    border-radius:10px;
+
+    
+
+
+
+    
+
+    padding:40px 20px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+
+.card:hover{
+
+    transform:scale(1.03);
+}
+
+.card h2{
+
+    margin-bottom:15px;
+}
+
+button{
+
+    padding:12px 20px;
+
+    border:none;
+
+    background:black;
+
+    color:white;
+
+    border-radius:10px;
+
+    cursor:pointer;
+}
+
+</style>
+
+
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card1">
+
+<h2>POST</h2>
+
+<p>
+Upload pictures and manage bookings
+</p>
+
+<button onclick="goPublisher()">
+OPEN
+</button>
+
+</div>
+
+<div class="card2">
+
+
+<h2>VIEW POSTS</h2>
+
+<p>
+View all published information
+</p>
+
+<button onclick="window.location.href='view.html'">
+OPEN
+</button>
+
+</div>
+
+<div class="card3">
+
+<h2>BUY UNIQUE CODE</h2>
+
+<p>
+Purchase a 31 day publisher code
+</p>
+
+<button onclick="window.location.href='buycode.html'">
+OPEN
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function goPublisher(){
+
+    let code =
+    prompt("ENTER UNIQUE CODE");
+
+    let savedCode =
+    JSON.parse(localStorage.getItem("publisherCode"));
+
+    if(!savedCode){
+
+        alert("CODE EXPIRED/UNRECOGNISED");
+
+        return;
+    }
+
+    let today =
+    new Date().getTime();
+
+    if(code === savedCode.code &&
+       today < savedCode.expiry){
+
+        window.location.href =
+        "publish.html";
+    }
+
+    else{
+
+        alert("CODE EXPIRED/UNRECOGNISED");
+    }
+}
+
+</script>
+
+</body>
+
+</html>
